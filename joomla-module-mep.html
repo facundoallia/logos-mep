@@ -1,0 +1,48 @@
+<!--
+  Logos Dólar MEP — Módulo Joomla
+  Pegar este código en el artículo Joomla de /productos/dolar-mep
+  Editor: cambiar a "Sin editor" / "Editor de código fuente"
+-->
+
+<style>
+  #logos-mep-wrapper {
+    width: 100%;
+    border: none;
+    overflow: hidden;
+  }
+  #logos-mep-frame {
+    width: 100%;
+    border: none;
+    display: block;
+    min-height: 800px;
+  }
+</style>
+
+<div id="logos-mep-wrapper">
+  <iframe
+    id="logos-mep-frame"
+    src="https://logos-mep.vercel.app"
+    title="Dólar MEP — Logos Servicios Financieros"
+    loading="lazy"
+    scrolling="no"
+    allowfullscreen
+  ></iframe>
+</div>
+
+<script>
+  (function () {
+    var frame = document.getElementById('logos-mep-frame');
+    if (!frame) return;
+
+    window.addEventListener('message', function (e) {
+      var allowed = [
+        'https://logos-mep.vercel.app',
+      ];
+      if (!allowed.includes(e.origin)) return;
+      if (!e.data || e.data.type !== 'logos-mep-resize') return;
+      if (typeof e.data.height === 'number' && e.data.height > 0) {
+        frame.style.height = e.data.height + 'px';
+      }
+    });
+  })();
+</script>
