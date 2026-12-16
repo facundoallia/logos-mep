@@ -5,15 +5,15 @@ import { ChevronDown } from 'lucide-react';
 const faqs = [
   {
     q: '¿El dólar MEP es legal?',
-    a: 'Sí. Es una operatoria regulada por la CNV y el BCRA. Todas las operaciones quedan registradas en el sistema financiero formal. No hay ningún riesgo legal para quien opera MEP de forma correcta.',
+    a: 'Sí. Es una operatoria regulada por la CNV y el BCRA y todas las operaciones quedan registradas en el sistema financiero formal. Para operarlo correctamente tenés que respetar las normas vigentes, como la restricción cruzada.',
   },
   {
     q: '¿Cuánto puedo comprar?',
     a: 'Desde la eliminación del cepo para personas físicas (abril 2025), no hay límite de monto. Podés comprar la cantidad que quieras, siempre que tengas los pesos disponibles.',
   },
   {
-    q: '¿Pago Impuesto PAIS o Ganancias sobre el MEP?',
-    a: 'No. La operación de MEP es una compraventa de bonos, no una compra de divisas en el mercado oficial. Por eso no está alcanzada por el Impuesto PAIS ni por las percepciones de Ganancias que aplican al dólar ahorro.',
+    q: '¿Pago impuestos al comprar dólar MEP?',
+    a: 'El Impuesto PAIS dejó de regir en diciembre de 2024. Los costos de la operación son la comisión del broker y los derechos de mercado. La situación impositiva depende de cada persona: consultá con tu contador.',
   },
   {
     q: '¿Necesito declarar los dólares obtenidos?',
@@ -45,11 +45,11 @@ const faqs = [
   },
   {
     q: '¿Cuánto cobran de comisión los brokers?',
-    a: 'Las comisiones varían según el broker, pero suelen estar entre el 0,5% y el 1,5% sobre el monto operado (considerando compra y venta). En Logos operamos con comisiones competitivas. Consultanos directamente para saber las condiciones actuales.',
+    a: 'Varían según el broker y el monto operado. Sumá la comisión de la compra, la de la venta y los derechos de mercado. En Logos te contamos las condiciones actuales de cada broker.',
   },
   {
     q: '¿El MEP se puede hacer por Mercado Pago o billeteras virtuales?',
-    a: 'Sí, Mercado Pago ofrece MEP simplificado a través de BIND. La operatoria es más sencilla pero los spreads suelen ser peores que operar con un broker directamente. Para montos pequeños puede ser conveniente; para montos más grandes, un broker especializado da mejor precio.',
+    a: 'Algunas billeteras virtuales y bancos ofrecen una versión simplificada del MEP. La operatoria es más sencilla, pero los spreads suelen ser peores que operando directamente con un broker, sobre todo en montos grandes.',
   },
 ];
 

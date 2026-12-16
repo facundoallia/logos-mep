@@ -1,4 +1,5 @@
 import { Star } from 'lucide-react';
+import { Implicito } from './Implicito';
 
 export function BonosMEP() {
   return (
@@ -19,7 +20,7 @@ export function BonosMEP() {
             borderRadius: 4,
             padding: '28px 24px',
             position: 'relative',
-            boxShadow: '0 4px 20px rgba(201,168,76,0.15)',
+            boxShadow: '0 4px 20px rgba(201,169,110,0.15)',
           }}>
             <div style={{
               position: 'absolute', top: -12, right: 16,
@@ -31,12 +32,12 @@ export function BonosMEP() {
               <Star size={11} fill="currentColor" /> RECOMENDADO
             </div>
             <div style={{ fontSize: 26, fontWeight: 800, color: 'var(--logos-text-primary)', marginBottom: 4 }}>AL30 / AL30D</div>
-            <div style={{ fontSize: 13, color: 'var(--logos-text-muted)', marginBottom: 20 }}>Ley argentina — Vencimiento 2030</div>
+            <div style={{ fontSize: 13, color: 'var(--logos-text-muted)', marginBottom: 20 }}>Ley argentina · Vencimiento 2030</div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[
                 'Mayor liquidez del mercado',
                 'Mejor spread compra/venta',
-                'Más del 90% del volumen diario MEP',
+                'Es el bono con más operaciones en el mercado',
                 'Primera opción para cualquier monto',
               ].map((b) => (
                 <li key={b} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, color: 'var(--logos-text-secondary)' }}>
@@ -45,6 +46,7 @@ export function BonosMEP() {
                 </li>
               ))}
             </ul>
+            <Implicito bono="AL30" />
           </div>
 
           {/* GD30 */}
@@ -56,7 +58,7 @@ export function BonosMEP() {
             boxShadow: '0 1px 4px rgba(0,0,0,0.05)',
           }}>
             <div style={{ fontSize: 26, fontWeight: 800, color: 'var(--logos-text-primary)', marginBottom: 4 }}>GD30 / GD30D</div>
-            <div style={{ fontSize: 13, color: 'var(--logos-text-muted)', marginBottom: 20 }}>Ley extranjera — Vencimiento 2030</div>
+            <div style={{ fontSize: 13, color: 'var(--logos-text-muted)', marginBottom: 20 }}>Ley extranjera · Vencimiento 2030</div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[
                 'Segunda alternativa en liquidez',
@@ -70,12 +72,13 @@ export function BonosMEP() {
                 </li>
               ))}
             </ul>
+            <Implicito bono="GD30" />
           </div>
         </div>
 
         <p style={{ fontSize: 13, color: 'var(--logos-text-muted)', marginTop: 20, maxWidth: 640, lineHeight: 1.6 }}>
-          También están disponibles AL29, AE38, GD35 y GD38, pero AL30 y GD30 concentran más del 90% del volumen.
-          Para montos mayores a USD 20.000, consultá con un asesor sobre la profundidad del libro en ese momento.
+          También están disponibles AL29, AE38, GD35 y GD38, pero AL30 y GD30 concentran la mayor parte de la operatoria.
+          Para montos grandes, consultá con un asesor sobre la profundidad del libro en ese momento.
         </p>
 
         <style>{`

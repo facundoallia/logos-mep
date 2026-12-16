@@ -14,7 +14,7 @@ export function CTAFinal() {
       <div style={{ maxWidth: 680, margin: '0 auto', padding: '0 24px' }}>
         <div style={{
           display: 'inline-block',
-          border: '1px solid rgba(201,168,76,0.4)',
+          border: '1px solid rgba(201,169,110,0.4)',
           color: 'var(--logos-gold)',
           fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
           padding: '4px 14px', borderRadius: 2, marginBottom: 24,
@@ -26,7 +26,7 @@ export function CTAFinal() {
           ¿Querés dolarizarte con asesoramiento?
         </h2>
         <p style={{ fontSize: 17, color: 'rgba(255,255,255,0.72)', lineHeight: 1.65, margin: '0 0 40px' }}>
-          El MEP es la opción más eficiente para comprar dólares legalmente en Argentina. La clave está en el timing, el bono elegido y cómo encaja en el resto de tu cartera.
+          El MEP es una forma legal de comprar dólares en Argentina. Lo que más pesa es el bono elegido, el momento de la operación y cómo encaja en el resto de tu cartera.
         </p>
 
         <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap', marginBottom: 36 }}>
@@ -60,8 +60,6 @@ export function CTAFinal() {
         </div>
 
         <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.35)', lineHeight: 1.65, maxWidth: 560, margin: '0 auto' }}>
-          Logos Servicios Financieros — Agente Productor Bursátil N°1271 — CNV Argentina.
-          Este contenido es informativo y no constituye asesoramiento financiero individualizado.
           Las normas cambiarias en Argentina pueden cambiar. Consultá el estado regulatorio actualizado con tu asesor antes de operar.
         </p>
       </div>

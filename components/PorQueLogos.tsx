@@ -3,8 +3,8 @@ import { Clock, BarChart2, Layers, BookOpen } from 'lucide-react';
 const cards = [
   {
     icon: Clock,
-    title: 'Timing en tiempo real',
-    desc: 'Monitoreamos la cotización durante la rueda. Podemos orientarte sobre si esperar o ejecutar ahora para obtener el mejor tipo de cambio efectivo.',
+    title: 'Seguimiento del mercado',
+    desc: 'Monitoreamos la cotización durante la rueda. Te contamos cómo se mueve el spread durante el día para que decidas con información.',
   },
   {
     icon: BarChart2,
@@ -14,7 +14,7 @@ const cards = [
   {
     icon: Layers,
     title: 'Coordinación con tu cartera',
-    desc: 'El MEP como parte de una estrategia, no una operación aislada. Si tenés bonos o acciones en cartera, hay formas de optimizar la operación sin costos adicionales.',
+    desc: 'El MEP como parte de una estrategia, no una operación aislada. Si tenés bonos o acciones en cartera, hay formas de ordenar la operación para que encaje con el resto de tu cartera.',
   },
   {
     icon: BookOpen,
@@ -28,7 +28,7 @@ export function PorQueLogos() {
     <section style={{ background: 'var(--logos-bg)', padding: '80px 0' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
         <h2 style={{ fontSize: 36, fontWeight: 700, color: 'var(--logos-text-primary)', margin: '0 0 8px', letterSpacing: '-0.02em' }}>
-          Dolarizate con asesoramiento — lo que hace la diferencia
+          Dolarizate con asesoramiento profesional
         </h2>
         <p style={{ fontSize: 16, color: 'var(--logos-text-secondary)', margin: '0 0 40px', maxWidth: 620 }}>
           Técnicamente cualquier persona puede ejecutar un MEP por homebanking. La pregunta no es si podés hacerlo solo, sino si lo hacés en el momento correcto y dentro de una estrategia coherente.
@@ -64,9 +64,6 @@ export function PorQueLogos() {
 
         <div style={{ marginTop: 32, textAlign: 'center' }}>
           <p style={{ fontSize: 13, color: 'var(--logos-text-muted)' }}>
-            Facundo Jallia — Agente Productor Bursátil N°1271 — CNV Argentina
-          </p>
-          <p style={{ fontSize: 13, color: 'var(--logos-text-muted)', marginTop: 4 }}>
             Atención directa en horario de mercado. Sin intermediarios, sin call centers.
           </p>
         </div>

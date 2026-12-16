@@ -10,11 +10,8 @@ export function IframeResizer() {
   useEffect(() => {
     const sendHeight = () => {
       requestAnimationFrame(() => {
-        const height = Math.max(
-          document.body.scrollHeight,
-          document.documentElement.scrollHeight,
-          document.body.offsetHeight,
-        );
+        // Solo el body: scrollHeight nunca baja del alto actual del iframe y no lo dejaría achicarse.
+        const height = document.body.offsetHeight;
         ALLOWED_ORIGINS.forEach((origin) => {
           try {
             window.parent.postMessage({ type: 'logos-mep-resize', height }, origin);
@@ -35,6 +32,23 @@ export function IframeResizer() {
       clearTimeout(t2);
       observer.disconnect();
     };
+  }, []);
+
+  // Avisa a la pagina padre (Joomla) de clics a WhatsApp para registrarlos en GA4
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.(
+        'a[href*="wa.me"],a[href*="wa.link"],a[href*="api.whatsapp.com"]',
+      ) as HTMLAnchorElement | null;
+      if (!a) return;
+      ALLOWED_ORIGINS.forEach((origin) => {
+        try {
+          window.parent.postMessage({ type: 'logos-wa-click', href: a.href, app: location.hostname }, origin);
+        } catch {}
+      });
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
   }, []);
 
   return null;

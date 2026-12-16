@@ -1,60 +1,22 @@
-import { Hero } from './Hero';
-import { BandaRegulatorio } from './BandaRegulatorio';
-import { QueesMEP } from './QueesMEP';
-import { PasoPaso } from './PasoPaso';
-import { BonosMEP } from './BonosMEP';
-import { Comparativa } from './Comparativa';
-import { Restricciones } from './Restricciones';
-import { CuandoComprar } from './CuandoComprar';
-import { PorQueLogos } from './PorQueLogos';
-import { FAQ } from './FAQ';
-import { Glosario } from './Glosario';
-import { EstrategiaCartera } from './EstrategiaCartera';
-import { CTAFinal } from './CTAFinal';
-import { ScrollProgress } from './ScrollProgress';
-import { FloatingCTA } from './FloatingCTA';
+import { CotizacionWidget } from './CotizacionWidget';
 
 export function MepPage() {
   return (
-    <>
-      <ScrollProgress />
-      <FloatingCTA />
-
-      {/* Breadcrumb */}
-      <nav
-        aria-label="breadcrumb"
+    <main style={{ background: '#FFFFFF' }}>
+      <section
         style={{
-          background: 'var(--logos-bg-section)',
-          borderBottom: '1px solid var(--logos-border)',
-          padding: '10px 24px',
-          fontSize: 13,
-          color: 'var(--logos-text-muted)',
+          position: 'relative',
+          backgroundImage: "url('/dolar_mep.jpg')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          padding: '56px 16px',
         }}
       >
-        <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', gap: 6, alignItems: 'center' }}>
-          <a href="https://logos-serviciosfinancieros.com.ar" style={{ color: 'var(--logos-text-muted)', textDecoration: 'none' }}>Inicio</a>
-          <span>›</span>
-          <a href="https://logos-serviciosfinancieros.com.ar/productos" style={{ color: 'var(--logos-text-muted)', textDecoration: 'none' }}>Productos</a>
-          <span>›</span>
-          <span style={{ color: 'var(--logos-text-primary)', fontWeight: 500 }}>Dólar MEP</span>
+        <div aria-hidden style={{ position: 'absolute', inset: 0, background: 'rgba(31, 78, 121, 0.82)' }} />
+        <div style={{ position: 'relative', maxWidth: 800, margin: '0 auto' }}>
+          <CotizacionWidget />
         </div>
-      </nav>
-
-      <main>
-        <Hero />
-        <BandaRegulatorio />
-        <QueesMEP />
-        <PasoPaso />
-        <BonosMEP />
-        <Comparativa />
-        <Restricciones />
-        <CuandoComprar />
-        <PorQueLogos />
-        <FAQ />
-        <Glosario />
-        <EstrategiaCartera />
-        <CTAFinal />
-      </main>
-    </>
+      </section>
+    </main>
   );
 }

@@ -4,7 +4,7 @@ const cards = [
   {
     icon: TrendingUp,
     title: 'Brecha con el oficial',
-    desc: 'Si el MEP cotiza cerca del oficial (brecha menor al 3-5%), la relación precio/riesgo es excelente. Obtenés dólares legales, con comprobante, a casi el mismo precio que el tipo de cambio oficial. Este es el escenario actual (abril 2026).',
+    desc: 'Si el MEP cotiza cerca del oficial (brecha menor al 3-5%), la relación precio/riesgo es excelente. Obtenés dólares legales, con comprobante, a casi el mismo precio que el tipo de cambio oficial. La brecha de hoy la ves en el cuadro de cotizaciones de arriba.',
   },
   {
     icon: Activity,
@@ -14,7 +14,7 @@ const cards = [
   {
     icon: User,
     title: 'Tu situación personal',
-    desc: 'Si tus pesos están en plazo fijo y están venciendo, el MEP puede ser más conveniente que renovar en un contexto de tasas reales negativas. Si tenés pesos "durmiendo", dolarizar con MEP protege el patrimonio.',
+    desc: 'Si tus pesos están en plazo fijo y están venciendo, comparar la tasa en pesos con lo que podría moverse el dólar te ayuda a decidir si renovar o dolarizar. Si tenés pesos sin uso, dolarizar con MEP es una forma de diversificar.',
   },
 ];
 
@@ -35,14 +35,14 @@ export function CuandoComprar() {
               key={title}
               style={{
                 background: 'var(--logos-navy-mid)',
-                border: '1px solid rgba(201,168,76,0.25)',
+                border: '1px solid rgba(201,169,110,0.25)',
                 borderRadius: 4,
                 padding: '24px 22px',
               }}
             >
               <div style={{
                 width: 44, height: 44, borderRadius: 4,
-                background: 'rgba(201,168,76,0.12)',
+                background: 'rgba(201,169,110,0.12)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 marginBottom: 16,
               }}>
@@ -56,7 +56,7 @@ export function CuandoComprar() {
 
         <div style={{
           marginTop: 32, padding: '16px 24px',
-          background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)',
+          background: 'rgba(201,169,110,0.1)', border: '1px solid rgba(201,169,110,0.3)',
           borderRadius: 4, textAlign: 'center',
         }}>
           <span style={{ fontSize: 16, fontWeight: 600, color: 'var(--logos-gold)' }}>

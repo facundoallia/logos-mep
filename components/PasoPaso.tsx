@@ -21,17 +21,17 @@ const pasos = [
   {
     n: 3,
     title: 'Comprá el bono en pesos',
-    desc: 'En la plataforma del broker, comprás el bono AL30 (Bono soberano ley local, vencimiento 2030). Seleccionás plazo Contado Inmediato (CI) o 24 horas y completás la compra.',
+    desc: 'En la plataforma del broker, comprás el bono AL30 (Bono soberano ley local, vencimiento 2030). Elegís plazo Contado Inmediato (CI) o 24 horas y completás la compra.',
   },
   {
     n: 4,
     title: 'Vendé el bono en dólares',
-    desc: 'Una vez acreditado el bono en tu cuenta, lo vendés en su versión en dólares: el AL30D. Seleccionás plazo Normal (24hs) y confirmás la venta.',
+    desc: 'Una vez acreditado el bono en tu cuenta, lo vendés en su versión en dólares: el AL30D. Elegís plazo CI (los dólares quedan disponibles en el momento) o 24hs (al día hábil siguiente) y confirmás la venta.',
   },
   {
     n: 5,
     title: 'Recibís los dólares',
-    desc: 'Los dólares quedan en tu cuenta comitente. Desde ahí podés transferirlos a tu cuenta bancaria en dólares (caja de ahorro en USD). La acreditación tarda entre 1 y 24 horas hábiles.',
+    desc: 'Los dólares quedan en tu cuenta comitente. Desde ahí podés transferirlos a tu cuenta bancaria en dólares (caja de ahorro en USD). La transferencia al banco puede demorar hasta 24 horas hábiles.',
   },
 ];
 
@@ -144,7 +144,7 @@ export function PasoPaso() {
             padding: '12px 24px', borderRadius: 2, fontWeight: 700, fontSize: 15,
           }}>
             <Timer size={18} />
-            Operación completa en menos de 1 hora hábil
+            Las dos órdenes se pueden dar el mismo día hábil
           </div>
         </div>
       </div>

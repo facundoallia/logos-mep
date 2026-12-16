@@ -8,7 +8,7 @@ const terminos = [
   { term: 'Cuenta comitente', def: 'Cuenta de inversiones en un broker autorizado por la CNV. Necesaria para operar bonos, acciones y por ende el MEP.' },
   { term: 'Restricción cruzada', def: 'Normativa que impide operar simultáneamente en el mercado oficial y en los dólares financieros. Reinstaurada por la Comm A 8336 del BCRA en septiembre de 2025: 90 días de espera.' },
   { term: 'Rulo / puré', def: 'Maniobra de arbitraje: comprar dólares baratos en el mercado oficial y venderlos en MEP o CCL cuando hay brecha de precios. La Comm A 8336 la elimina.' },
-  { term: 'Brecha cambiaria', def: 'Diferencia porcentual entre el dólar oficial y los dólares financieros (MEP, CCL, blue). En abril 2026, la brecha es mínima, cercana al 2-5%.' },
+  { term: 'Brecha cambiaria', def: 'Diferencia porcentual entre el dólar oficial y los dólares financieros (MEP, CCL, blue). La brecha de hoy está en el cuadro de cotizaciones de la parte superior de la página.' },
   { term: 'Contado Inmediato (CI)', def: 'Modalidad de liquidación de bonos en el mercado argentino que permite comprar y recibir el bono en el mismo día.' },
   { term: 'CNV', def: 'Comisión Nacional de Valores. Regula el mercado de capitales argentino y establece las normas para operar bonos, acciones y el MEP.' },
   { term: 'BCRA', def: 'Banco Central de la República Argentina. Emite las comunicaciones que regulan el mercado cambiario, incluyendo las restricciones sobre el MEP.' },
@@ -22,7 +22,7 @@ export function Glosario() {
     <section style={{ background: 'var(--logos-bg)', padding: '80px 0' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
         <h2 style={{ fontSize: 36, fontWeight: 700, color: 'var(--logos-text-primary)', margin: '0 0 8px', letterSpacing: '-0.02em' }}>
-          Glosario — términos del mercado cambiario
+          Glosario: términos del mercado cambiario
         </h2>
         <p style={{ fontSize: 16, color: 'var(--logos-text-secondary)', margin: '0 0 36px' }}>
           Terminología clave para operar con seguridad.

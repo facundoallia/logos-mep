@@ -2,10 +2,10 @@ import { ShieldCheck, Infinity as InfinityIcon, FileText, Clock, TrendingDown, Z
 
 const ventajas = [
   { icon: ShieldCheck, title: 'Legal y regulado', desc: 'Opera dentro del sistema financiero formal, con registro en la CNV.' },
-  { icon: InfinityIcon, title: 'Sin límite de monto', desc: 'No hay tope de cuántos dólares podés comprar.' },
-  { icon: TrendingDown, title: 'Sin Impuesto PAIS', desc: 'Es una compraventa de bonos, no sujeta a impuesto ni percepciones.' },
+  { icon: InfinityIcon, title: 'Sin tope de monto', desc: 'La norma no fija un máximo de dólares por operación.' },
+  { icon: TrendingDown, title: 'Costos claros', desc: 'Pagás la comisión del broker y los derechos de mercado, sin pasar por el mercado oficial de cambios.' },
   { icon: Zap, title: 'Sin parking', desc: 'Desde abril 2025, la operación puede completarse en minutos.' },
-  { icon: TrendingDown, title: 'Precio competitivo', desc: 'Cotiza habitualmente cerca del oficial, con brecha mínima.' },
+  { icon: TrendingDown, title: 'Precio de mercado', desc: 'Cotiza según la oferta y la demanda de los bonos; mirá arriba la brecha de hoy con el oficial.' },
   { icon: FileText, title: 'Con comprobantes', desc: 'Toda la operación queda registrada; facilita justificación patrimonial.' },
 ];
 
@@ -23,8 +23,8 @@ export function QueesMEP() {
               ¿Qué es el dólar MEP?
             </h2>
             <p style={{ fontSize: 16, color: 'var(--logos-text-secondary)', lineHeight: 1.75, margin: '0 0 16px' }}>
-              El dólar MEP (Mercado Electrónico de Pagos) es una de las formas legales más utilizadas para comprar
-              dólares en Argentina sin pasar por el mercado oficial de cambios. También se lo conoce como{' '}
+              El dólar MEP (Mercado Electrónico de Pagos) es una forma legal de comprar dólares en Argentina sin
+              pasar por el mercado oficial de cambios. También se lo conoce como{' '}
               <strong style={{ color: 'var(--logos-text-primary)' }}>"dólar bolsa"</strong> porque la operación se
               realiza en el mercado de capitales.
             </p>
@@ -44,20 +44,20 @@ export function QueesMEP() {
               <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--logos-text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', margin: '0 0 16px' }}>
                 Flujo de la operación
               </p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 0, flexWrap: 'wrap', justifyContent: 'center' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 0, flexWrap: 'nowrap', justifyContent: 'space-between' }}>
                 {[
                   { step: '1', label: 'Pesos en cuenta', sub: 'Cuenta bancaria' },
                   null,
                   { step: '2', label: 'Comprás AL30', sub: 'En pesos (CI)' },
                   null,
-                  { step: '3', label: 'Vendés AL30D', sub: 'En dólares (24hs)' },
+                  { step: '3', label: 'Vendés AL30D', sub: 'En dólares (CI o 24hs)' },
                   null,
                   { step: '4', label: 'Dólares en cuenta', sub: 'Cuenta local USD' },
                 ].map((item, i) =>
                   item === null ? (
-                    <div key={i} style={{ fontSize: 18, color: 'var(--logos-gold)', margin: '0 6px', fontWeight: 700 }}>→</div>
+                    <div key={i} style={{ fontSize: 18, color: 'var(--logos-gold)', margin: '0 4px', fontWeight: 700, flexShrink: 0 }}>→</div>
                   ) : (
-                    <div key={i} style={{ textAlign: 'center', minWidth: 80 }}>
+                    <div key={i} style={{ textAlign: 'center', flex: 1, minWidth: 0 }}>
                       <div style={{
                         width: 36, height: 36, borderRadius: '50%',
                         background: 'var(--logos-navy)', color: 'var(--logos-gold)',
@@ -66,8 +66,8 @@ export function QueesMEP() {
                       }}>
                         {item.step}
                       </div>
-                      <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--logos-text-primary)', lineHeight: 1.3 }}>{item.label}</div>
-                      <div style={{ fontSize: 11, color: 'var(--logos-text-muted)', marginTop: 2 }}>{item.sub}</div>
+                      <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--logos-text-primary)', lineHeight: 1.3 }}>{item.label}</div>
+                      <div style={{ fontSize: 10, color: 'var(--logos-text-muted)', marginTop: 2 }}>{item.sub}</div>
                     </div>
                   )
                 )}
@@ -102,8 +102,7 @@ export function QueesMEP() {
 
             <div style={{ marginTop: 20, padding: '14px 16px', background: '#FFF8E7', border: '1px solid #E9D37A', borderRadius: 4 }}>
               <p style={{ fontSize: 13, color: '#7A5F00', margin: 0, lineHeight: 1.6 }}>
-                <strong>Limitación:</strong> Si compraste dólares en el mercado oficial, la Comunicación A 8336 del BCRA establece 90 días de espera antes de poder operar MEP o CCL.{' '}
-                <a href="#restricciones" style={{ color: 'var(--logos-blue-info)', fontWeight: 600, textDecoration: 'none' }}>Ver restricciones →</a>
+                <strong>Limitación:</strong> Si compraste dólares en el mercado oficial, la Comunicación A 8336 del BCRA establece 90 días de espera antes de poder operar MEP o CCL.
               </p>
             </div>
           </div>

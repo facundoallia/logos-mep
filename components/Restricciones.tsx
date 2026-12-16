@@ -4,7 +4,7 @@ const hitos = [
   {
     fecha: 'Antes de abril 2025',
     titulo: 'Cepo y múltiples restricciones',
-    desc: 'Parking obligatorio de hasta 15 días hábiles, restricción cruzada con el oficial, exclusiones por hipoteca UVA y planes sociales.',
+    desc: 'Parking obligatorio, restricción cruzada con el oficial y exclusiones por hipoteca UVA, planes sociales y subsidios.',
     type: 'past' as const,
     icon: AlertTriangle,
   },
@@ -17,8 +17,8 @@ const hitos = [
   },
   {
     fecha: 'Septiembre 2025',
-    titulo: 'Comm A 8336 — Restricción cruzada reinstaurada',
-    desc: '90 días de espera entre compra de dólar oficial y operación de MEP/CCL (y viceversa). Evita el "rulo" de arbitraje entre mercados.',
+    titulo: 'Comm A 8336: Restricción cruzada reinstaurada',
+    desc: '90 días de espera entre compra de dólar oficial y operación de MEP/CCL (y viceversa). Apunta a evitar el "rulo" de arbitraje entre mercados.',
     type: 'amber' as const,
     icon: Info,
   },
@@ -27,7 +27,7 @@ const hitos = [
 const typeStyles = {
   past: { circle: '#9CA3AF', text: '#6B7280', bg: '#F9FAFB' },
   positive: { circle: '#16A34A', text: '#15803D', bg: '#F0FDF4' },
-  amber: { circle: '#C9A84C', text: '#92400E', bg: '#FFFBEB' },
+  amber: { circle: '#C9A96E', text: '#92400E', bg: '#FFFBEB' },
 };
 
 export function Restricciones() {
@@ -35,11 +35,11 @@ export function Restricciones() {
     <section id="restricciones" style={{ background: 'var(--logos-bg)', padding: '80px 0' }}>
       <div style={{ maxWidth: 860, margin: '0 auto', padding: '0 24px' }}>
         <h2 style={{ fontSize: 36, fontWeight: 700, color: 'var(--logos-text-primary)', margin: '0 0 8px', letterSpacing: '-0.02em' }}>
-          Restricciones vigentes — lo que necesitás saber
+          Restricciones vigentes
         </h2>
         <p style={{ fontSize: 16, color: 'var(--logos-text-secondary)', margin: '0 0 48px' }}>
-          Las normas cambiarias en Argentina cambian con frecuencia. Este es el estado actual al{' '}
-          <strong style={{ color: 'var(--logos-text-primary)' }}>abril 2026</strong>.
+          Las normas cambiarias en Argentina cambian con frecuencia. Resumimos las que rigen para personas humanas
+          según las comunicaciones del BCRA y la CNV; confirmá siempre la vigencia con tu broker antes de operar.
         </p>
 
         {/* Timeline */}
@@ -90,7 +90,7 @@ export function Restricciones() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
             <AlertTriangle size={20} color="var(--logos-gold)" />
             <h3 style={{ fontSize: 18, fontWeight: 700, color: 'var(--logos-text-primary)', margin: 0 }}>
-              Restricción cruzada vigente — Comm A 8336
+              Restricción cruzada vigente: Comm A 8336
             </h3>
           </div>
           <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 16px', display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -109,8 +109,8 @@ export function Restricciones() {
               </li>
             ))}
           </ul>
-          <div style={{ fontSize: 13, color: '#7C3410', lineHeight: 1.65, borderTop: '1px solid rgba(201,168,76,0.3)', paddingTop: 14 }}>
-            <strong>¿Qué es el "rulo"?</strong> Con el oficial más barato que el MEP, algunos compraban USD al tipo de cambio oficial y los vendían como MEP capturando la diferencia. La Comm A 8336 eliminó ese arbitraje.
+          <div style={{ fontSize: 13, color: '#7C3410', lineHeight: 1.65, borderTop: '1px solid rgba(201,169,110,0.3)', paddingTop: 14 }}>
+            <strong>¿Qué es el "rulo"?</strong> Con el oficial más barato que el MEP, algunos compraban USD al tipo de cambio oficial y los vendían como MEP capturando la diferencia. La Comm A 8336 busca impedir ese arbitraje.
           </div>
         </div>
       </div>

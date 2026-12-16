@@ -4,23 +4,19 @@ export function BandaRegulatorio() {
   return (
     <div
       style={{
-        background: 'var(--logos-blue-info-bg)',
-        borderLeft: '4px solid var(--logos-blue-info)',
-        padding: '16px 24px',
+        background: '#F4F8FC',
+        border: '1px solid #DDE6EF',
+        borderRadius: 8,
+        padding: '14px 18px',
+        maxWidth: 900,
+        margin: '0 auto',
       }}
     >
       <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-        <Info size={18} color="var(--logos-blue-info)" style={{ flexShrink: 0, marginTop: 2 }} />
+        <Info size={18} color="#1F4E79" style={{ flexShrink: 0, marginTop: 2 }} />
         <div style={{ fontSize: 14, color: 'var(--logos-text-primary)', lineHeight: 1.6 }}>
-          <strong style={{ color: 'var(--logos-blue-info)' }}>Estado regulatorio actual (abril 2026):</strong>{' '}
-          MEP sin parking para personas físicas. Restricción cruzada Comm A 8336 vigente: si compraste dólar
-          oficial, esperá 90 días antes de operar MEP.{' '}
-          <a
-            href="#restricciones"
-            style={{ color: 'var(--logos-blue-info)', fontWeight: 600, textDecoration: 'none' }}
-          >
-            ¿Qué significa esto? →
-          </a>
+          <strong style={{ color: '#1F4E79' }}>Normativa cambiaria:</strong>{' '}
+          las normas cambian con frecuencia. Consultanos las condiciones vigentes antes de operar.
         </div>
       </div>
     </div>

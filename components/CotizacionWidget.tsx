@@ -1,27 +1,32 @@
 'use client';
 import { useEffect, useState, useCallback } from 'react';
-import { RefreshCw, TrendingUp } from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 
 interface DolarData {
   mep_compra: number | null;
   mep_venta: number | null;
   ccl_compra: number | null;
   ccl_venta: number | null;
-  blue_referencia: number | null;
+  blue_compra: number | null;
+  blue_venta: number | null;
+  cripto_compra: number | null;
+  cripto_venta: number | null;
+  mayorista_compra: number | null;
+  mayorista_venta: number | null;
   oficial_compra: number | null;
   oficial_venta: number | null;
   brecha_mep: number | null;
+  quote_updated_at?: string | null;
   updated_at: string;
 }
 
 function fmt(n: number | null) {
-  if (n === null) return '—';
+  if (n === null) return 's/d';
   return n.toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }
 
-function fmtTime(iso: string) {
-  const d = new Date(iso);
-  return d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+function fmtFecha(iso: string) {
+  return new Date(iso).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', timeZone: 'America/Argentina/Buenos_Aires' });
 }
 
 export function CotizacionWidget() {
@@ -45,7 +50,7 @@ export function CotizacionWidget() {
 
   useEffect(() => {
     fetch_();
-    const id = setInterval(fetch_, 5 * 60 * 1000);
+    const id = setInterval(fetch_, 60 * 60 * 1000);
     return () => clearInterval(id);
   }, [fetch_]);
 
@@ -65,29 +70,43 @@ export function CotizacionWidget() {
       highlight: false,
     },
     {
+      label: 'Dólar Cripto',
+      sublabel: 'Exchanges cripto',
+      compra: data?.cripto_compra ?? null,
+      venta: data?.cripto_venta ?? null,
+      highlight: false,
+    },
+    {
       label: 'Dólar Blue',
-      sublabel: 'Referencia informal',
-      compra: null,
-      venta: data?.blue_referencia ?? null,
+      sublabel: 'Mercado informal',
+      compra: data?.blue_compra ?? null,
+      venta: data?.blue_venta ?? null,
       highlight: false,
     },
     {
       label: 'Dólar Oficial',
-      sublabel: 'Tipo de cambio BCRA',
+      sublabel: 'Banco Nación · minorista',
       compra: data?.oficial_compra ?? null,
       venta: data?.oficial_venta ?? null,
+      highlight: false,
+    },
+    {
+      label: 'Dólar Mayorista',
+      sublabel: 'Entre bancos y empresas',
+      compra: data?.mayorista_compra ?? null,
+      venta: data?.mayorista_venta ?? null,
       highlight: false,
     },
   ];
 
   return (
+    <>
     <div
       style={{
         background: 'var(--logos-navy-mid)',
-        border: '1px solid rgba(201,168,76,0.4)',
+        border: '1px solid rgba(201,169,110,0.4)',
         borderRadius: 4,
         padding: 20,
-        minWidth: 300,
       }}
     >
       {/* Header */}
@@ -95,21 +114,14 @@ export function CotizacionWidget() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <TrendingUp size={16} color="var(--logos-gold)" />
           <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--logos-gold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-            Cotizaciones en tiempo real
+            Cotizaciones del día
           </span>
         </div>
-        <button
-          onClick={fetch_}
-          aria-label="Actualizar cotizaciones"
-          style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.5)', padding: 4 }}
-        >
-          <RefreshCw size={14} />
-        </button>
       </div>
 
       {loading && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {[...Array(4)].map((_, i) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {[...Array(6)].map((_, i) => (
             <div
               key={i}
               style={{
@@ -131,7 +143,7 @@ export function CotizacionWidget() {
 
       {!loading && !error && data && (
         <>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {rates.map((r) => (
               <div
                 key={r.label}
@@ -141,37 +153,27 @@ export function CotizacionWidget() {
                   alignItems: 'center',
                   gap: 12,
                   padding: '10px 12px',
-                  background: r.highlight ? 'rgba(201,168,76,0.12)' : 'rgba(255,255,255,0.05)',
-                  border: r.highlight ? '1px solid rgba(201,168,76,0.3)' : '1px solid rgba(255,255,255,0.05)',
+                  background: r.highlight ? 'rgba(201,169,110,0.12)' : 'rgba(255,255,255,0.05)',
+                  border: r.highlight ? '1px solid rgba(201,169,110,0.3)' : '1px solid rgba(255,255,255,0.05)',
                   borderRadius: 4,
                 }}
               >
                 <div>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: r.highlight ? 'var(--logos-gold)' : '#fff' }}>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: r.highlight ? 'var(--logos-gold)' : '#fff' }}>
                     {r.label}
                   </div>
-                  <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)', marginTop: 1 }}>
+                  <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.55)', marginTop: 1 }}>
                     {r.sublabel}
                   </div>
                 </div>
-                <div style={{ textAlign: 'right' }}>
-                  {r.compra !== undefined && r.compra !== null && (
-                    <>
-                      <div style={{ fontSize: 9, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase' }}>Compra</div>
-                      <div style={{ fontSize: 13, fontWeight: 600, color: '#fff', fontVariantNumeric: 'tabular-nums' }}>
-                        ${fmt(r.compra)}
-                      </div>
-                    </>
-                  )}
-                </div>
-                <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: 9, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase' }}>
-                    {r.compra !== undefined && r.compra !== null ? 'Venta' : 'Ref.'}
+                {([['Compra', r.compra], ['Venta', r.venta]] as const).map(([titulo, precio]) => (
+                  <div key={titulo} style={{ textAlign: 'right' }}>
+                    <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase' }}>{titulo}</div>
+                    <div style={{ fontSize: 14, fontWeight: 600, color: '#fff', fontVariantNumeric: 'tabular-nums' }}>
+                      ${fmt(precio)}
+                    </div>
                   </div>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: '#fff', fontVariantNumeric: 'tabular-nums' }}>
-                    ${fmt(r.venta)}
-                  </div>
-                </div>
+                ))}
               </div>
             ))}
           </div>
@@ -185,11 +187,14 @@ export function CotizacionWidget() {
             </div>
           )}
 
-          <div style={{ marginTop: 10, fontSize: 10, color: 'rgba(255,255,255,0.35)', textAlign: 'center' }}>
-            Última actualización: {fmtTime(data.updated_at)} · Cotización orientativa
-          </div>
         </>
       )}
     </div>
+    {data && (
+      <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.75)', textAlign: 'center', margin: '12px 0 0' }}>
+        Cotización del {fmtFecha(data.quote_updated_at ?? data.updated_at)}, orientativa. Confirmá el precio con tu asesor antes de operar. Fuente: DolarApi.
+      </p>
+    )}
+    </>
   );
 }

@@ -3,9 +3,9 @@
 :root {
   --logos-navy: #0A1628;
   --logos-navy-mid: #1B3A6B;
-  --logos-blue: #1E4B78;
-  --logos-gold: #C9A84C;
-  --logos-gold-dark: #A8892E;
+  --logos-blue: #1F4E79;
+  --logos-gold: #C9A96E;
+  --logos-gold-dark: #A8884A;
   --logos-bg: #FFFFFF;
   --logos-bg-section: #F8F9FA;
   --logos-bg-card: #FFFFFF;
@@ -18,7 +18,7 @@
   --logos-green-bg: #D1FAE5;
   --logos-green-text: #065F46;
   --logos-red: #9B2335;
-  --logos-amber: #C9A84C;
+  --logos-amber: #C9A96E;
   --logos-blue-info: #1D4ED8;
   --logos-blue-info-bg: #EFF6FF;
 }

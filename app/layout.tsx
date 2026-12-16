@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     'Todo sobre el dólar MEP: qué es, cómo comprarlo paso a paso, diferencias con el CCL y el blue, restricciones vigentes y bonos más usados. Asesoramiento personalizado para dolarizar tu cartera de forma legal.',
   robots: {
     index: false,
-    follow: false,
+    follow: true,
   },
 };
 

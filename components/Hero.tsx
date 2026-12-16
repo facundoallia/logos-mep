@@ -6,8 +6,8 @@ const WA_URL =
   encodeURIComponent('Hola! Quiero dolarizarme con MEP y necesito asesoramiento de Logos Servicios Financieros.');
 
 const chips = [
-  { icon: Shield, text: 'Sin Impuesto PAIS' },
-  { icon: DollarSign, text: 'Sin límite de monto' },
+  { icon: Shield, text: 'Legal y regulado' },
+  { icon: DollarSign, text: 'Sin tope de monto' },
   { icon: Clock, text: 'Sin parking (desde abr. 2025)' },
 ];
 
@@ -15,43 +15,26 @@ export function Hero() {
   return (
     <section
       style={{
-        background: 'var(--logos-navy)',
+        backgroundImage: "url('/dolar_mep.jpg')",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
         position: 'relative',
         overflow: 'hidden',
         padding: '80px 0 64px',
       }}
     >
-      {/* Geometric pattern */}
+      {/* Navy overlay */}
       <div
         aria-hidden
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage:
-            'radial-gradient(circle at 20% 80%, rgba(201,168,76,0.06) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(30,75,120,0.4) 0%, transparent 50%)',
+          background: 'rgba(10, 22, 40, 0.72)',
           pointerEvents: 'none',
         }}
       />
 
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', position: 'relative' }}>
-        {/* Badge */}
-        <div style={{ marginBottom: 20 }}>
-          <span
-            style={{
-              display: 'inline-block',
-              border: '1px solid var(--logos-gold)',
-              color: 'var(--logos-gold)',
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              padding: '4px 14px',
-              borderRadius: 2,
-            }}
-          >
-            Dólar Financiero — Legal y sin límites
-          </span>
-        </div>
 
         <div
           style={{
@@ -74,7 +57,7 @@ export function Hero() {
                 letterSpacing: '-0.02em',
               }}
             >
-              Dólar MEP: la forma más eficiente de dolarizarte en Argentina
+              Dólar MEP: cómo dolarizarte en Argentina de forma legal
             </h1>
 
             <p
@@ -86,7 +69,7 @@ export function Hero() {
                 maxWidth: 520,
               }}
             >
-              Legal, sin límite de monto, sin impuesto PAIS. Asesoramiento personalizado para entrar en el momento correcto y con el bono adecuado.
+              Legal y sin tope de monto por norma. Asesoramiento personalizado para elegir el bono adecuado y entender las restricciones vigentes.
             </p>
 
             {/* Chips */}

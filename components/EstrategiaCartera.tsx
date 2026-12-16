@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 
 const usos = [
-  { titulo: 'Cobertura cambiaria', desc: 'Mantener una proporción del patrimonio en dólares protege contra devaluaciones. En Argentina, la dolarización parcial de la cartera es una estrategia de gestión de riesgo básica.' },
+  { titulo: 'Cobertura cambiaria', desc: 'Mantener una proporción del patrimonio en dólares ayuda a cubrirse de devaluaciones. En Argentina, dolarizar parte de la cartera es una forma habitual de gestionar el riesgo.' },
   { titulo: 'Reserva de liquidez en moneda dura', desc: 'Tener dólares líquidos en cuenta bancaria local da flexibilidad para aprovechar oportunidades en activos dolarizados: bonos hard dollar, acciones con cotización en USD, CEDEARs, obligaciones negociables.' },
   { titulo: 'Diversificación de instrumentos', desc: 'Los dólares obtenidos por MEP pueden luego invertirse en bonos soberanos en dólares, ONs corporativas, CEDEARs o fondos comunes en USD. El MEP es el punto de entrada, no el destino final.' },
   { titulo: 'Planificación de gastos futuros', desc: 'Si sabés que vas a tener gastos en dólares (viaje, compra de un bien, universidad), el MEP permite fijar hoy el tipo de cambio al que comprás, reduciendo la incertidumbre.' },

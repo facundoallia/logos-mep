@@ -1,11 +1,10 @@
 export function Comparativa() {
   const rows = [
-    { feature: 'Legalidad', mep: { label: 'Legal y regulado', tag: 'legal' }, ccl: { label: 'Legal y regulado', tag: 'legal' }, blue: { label: 'Informal (ilegal)', tag: 'ilegal' } },
+    { feature: 'Legalidad', mep: { label: 'Legal y regulado', tag: 'legal' }, ccl: { label: 'Legal y regulado', tag: 'legal' }, blue: { label: 'Informal, fuera del sistema financiero', tag: 'ilegal' } },
     { feature: 'Destino dólares', mep: 'Cuenta local (Argentina)', ccl: 'Cuenta en el exterior', blue: 'Cash sin registro' },
-    { feature: 'Límite de monto', mep: 'Sin límite', ccl: 'Sin límite', blue: 'Sin límite formal' },
-    { feature: 'Impuesto PAIS', mep: 'No aplica', ccl: 'No aplica', blue: 'No aplica' },
+    { feature: 'Límite de monto', mep: 'Sin tope por norma', ccl: 'Sin tope por norma', blue: 'Sin límite formal' },
     { feature: 'Requiere broker/banco', mep: 'Sí', ccl: 'Sí', blue: 'No' },
-    { feature: 'Comprobante', mep: 'Sí — registrado', ccl: 'Sí — registrado', blue: 'No' },
+    { feature: 'Comprobante', mep: 'Sí, registrado', ccl: 'Sí, registrado', blue: 'No' },
   ];
 
   const Tag = ({ type }: { type: string }) => (
